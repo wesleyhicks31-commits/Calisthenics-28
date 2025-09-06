@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calisthenics 28</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230f172a'/%3E%3Ccircle cx='24' cy='24' r='17' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M16 25l6 6 10-12' stroke='%2322c55e' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#0f172a; --card:#111827; --muted:#94a3b8; --text:#e5e7eb; --accent:#22c55e; --accent2:#38bdf8; --shadow:0 10px 25px rgba(0,0,0,.35);}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial;}
+  header{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(15,23,42,.80));backdrop-filter:blur(6px);padding:14px 16px;box-shadow:var(--shadow)}
+  h1{font-size:clamp(20px,2vw,28px);margin:0 0 6px 0;letter-spacing:.3px}
+  .sub{color:var(--muted);font-size:14px;line-height:1.4}
+  .bar-wrap{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:10px}
+  .bar{height:12px;background:#1f2937;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s ease}
+  .pct{font-variant-numeric:tabular-nums;font-weight:600}
+  main{max-width:1100px;margin:18px auto;padding:0 14px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:linear-gradient(180deg,rgba(17,24,39,.96),rgba(17,24,39,.94));border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:14px 14px 12px;box-shadow:var(--shadow)}
+  .card h2{margin:0 0 6px 0;font-size:16px}
+  .week-tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.15);color:#bae6fd;margin-bottom:10px}
+  ul{list-style:none;padding:0;margin:0}
+  li{display:grid;grid-template-columns:22px 1fr 28px;align-items:start;gap:8px;padding:6px 4px;border-radius:10px}
+  li:hover{background:rgba(255,255,255,.04)}
+  input[type=checkbox]{width:18px;height:18px;accent-color:#22c55e}
+  .done-tag{font-size:12px;color:var(--muted)}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  button{padding:8px 12px;background:#1f2937;color:var(--text);border:1px solid rgba(255,255,255,.08);border-radius:10px}
+  button:hover{background:#111827}
+  .tips{margin:18px 0;font-size:14px;color:var(--muted)}
+  .footer{margin-top:30px;font-size:12px;color:var(--muted);text-align:center}
+  .install{position:fixed;bottom:14px;right:14px;background:#22c55e;color:#06250f;border:none;font-weight:700;padding:10px 14px;border-radius:12px;box-shadow:var(--shadow);display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Calisthenics 28</h1>
+  <div class="sub">Daily, progressive bodyweight plan for visible definition. Time box 25–35 min. Rest 60–90s (strength), 30–45s (circuits). Stop with ~1–2 reps in reserve.</div>
+  <div class="bar-wrap"><div class="bar"><div id="progress"></div></div><div class="pct" id="pct">0%</div></div>
+  <div class="controls"><button id="reset">Reset progress</button><button id="export">Export progress</button><button id="import">Import progress</button></div>
+</header>
+
+<main>
+  <div class="tips"><strong>Baseline (Day 1) & Retest (Day 28):</strong> Max push-ups, 60s squats, max plank, max pull-ups/rows. Record waist & photos.</div>
+  <div class="grid"></div>
+  <div class="footer">Installs to your home screen, works offline after first load. Your checkmarks save locally.</div>
+</main>
+
+<button class="install" id="installBtn">Install</button>
+
+<script>
+const plan=[["Day 1 – Push + Core",["Push-ups — 3×8–12","Pike push-ups — 3×6–10","Plank — 3×30–45s","Hollow hold — 3×20–30s","Baseline test: Max push-ups, 60s squats, max plank, max pull-ups/rows (record numbers)"]],
+["Day 2 – Legs",["Bodyweight squats — 3×12–15","Reverse lunges — 3×8–12 / leg","Glute bridge — 3×12–15","Calf raises — 3×15–20"]],
+["Day 3 – Pull + Core",["Inverted/table rows — 3×6–10 (or backpack rows 3×10–15)","Doorframe/towel isometric pull — 3×20–30s","Side plank — 3×20–30s / side"]],
+["Day 4 – HIIT + Mobility",["8 rounds: 20s mountain climbers / 40s easy walk","Mobility: 5–8 min hips & shoulders"]],
+["Day 5 – Full-Body Circuit (3 rounds)",["12 squats","8–12 push-ups","10 reverse lunges / side","20s hollow hold","30s rest between rounds"]],
+["Day 6 – Legs + Push (lighter)",["Step-ups (chair) — 2×10 / leg","Elevated push-ups — 2×10–15","Slow calf raises — 2×20"]],
+["Day 7 – Core + Mobility",["Dead bugs — 3×10 / side","Side planks — 3×20–30s / side","Mobility: 10 min easy flow"]],
+["Day 8 – Push + Core (add +1 set)",["Push-ups — 4×8–12 (if 12 easy, 1 set feet-elevated)","Pike push-ups — 4×6–10","Plank — 4×30–45s","Hollow hold — 4×20–30s"]],
+["Day 9 – Legs (add +1 set + paused reps)",["Squats — 4×12–15 (2-sec pause on first rep each set)","Reverse lunges — 4×8–12 / leg","Glute bridge — 4×12–15","Calf raises — 4×15–20"]],
+["Day 10 – Pull + Core (add +1 set)",["Inverted/table rows — 4×6–10 (or backpack rows 4×10–15)","Doorframe/towel isometric pull — 4×20–30s","Side plank — 4×20–30s / side"]],
+["Day 11 – HIIT + Mobility (10 rounds)",["10 rounds: 20s mountain climbers / 40s walk","Mobility: 5–8 min hips & shoulders"]],
+["Day 12 – Full-Body Circuit (4 rounds)",["12 squats","8–12 push-ups","10 reverse lunges / side","20s hollow hold","30s rest between rounds"]],
+["Day 13 – Legs + Push (lighter, +1 set)",["Step-ups (chair) — 3×10 / leg","Elevated push-ups — 3×10–15","Slow calf raises — 3×20"]],
+["Day 14 – Core + Mobility (slightly longer)",["Dead bugs — 4×10 / side","Side planks — 4×20–30s / side","Mobility: 10–12 min easy flow"]],
+["Day 15 – Push + Core (shorter rests 45–60s)",["Push-ups — 4×8–12 (try 1–2 sets feet-elevated)","Pike push-ups — 4×6–10","Plank — 4×35–50s","Hollow hold — 4×25–35s"]],
+["Day 16 – Legs (Bulgarian split squats)",["Bulgarian split squats — 3–4×8–12 / leg","Squats — 3–4×12–15 (steady pace)","Glute bridge — 3–4×12–15","Calf raises — 3–4×15–20"]],
+["Day 17 – Pull + Core (slow negatives)",["Rows/pull-ups — 4×6–10 (last 2 reps each set: 4–6s lowering)","Doorframe/towel isometric pull — 4×25–35s","Side plank — 4×25–35s / side"]],
+["Day 18 – HIIT (30/60 burpees or low-impact)",["6 rounds: 30s burpees (or squat-thrusts/high knees) / 60s walk","Optional mobility: 5 min"]],
+["Day 19 – Full-Body EMOM (16 min)",["Min 1: 10–12 push-ups","Min 2: 12 squats","Min 3: 8 rows","Min 4: 20–30s hollow hold","Repeat cycle 4 times (total 16 min)"]],
+["Day 20 – Legs + Push (lighter, short rests)",["Step-ups (chair) — 3×10 / leg","Elevated push-ups — 3×10–15","Slow calf raises — 3×20","Rest 45–60s between sets"]],
+["Day 21 – Core + Mobility",["Dead bugs — 4×10 / side","Side planks — 4×25–35s / side","Mobility: 10 min"]],
+["Day 22 – Push + Core (hard)",["Feet-elevated push-ups — 4×8–12","Pike push-ups — 4×6–10","Plank — 4×45s","Hollow hold — 4×30s"]],
+["Day 23 – Legs (hard)",["Bulgarian split squats — 4×8–12 / leg","Squat jumps — 3×10 (or fast squats if low impact)","Glute bridge — 4×12–15","Calf raises — 4×20"]],
+["Day 24 – Pull + Core (hard)",["Rows/pull-ups — 4×6–10 with slow negatives","Towel isometric pulls — 4×30s","Side plank — 4×30s / side"]],
+["Day 25 – HIIT (short & sharp)",["8 rounds: 30s fast exercise (burpees/high knees/jump-rope hops) / 30s walk"]],
+["Day 26 – Full-Body (deload)",["2–3 easy circuit rounds (squats, push-ups, lunges, hollow hold)","Long rests, keep it light"]],
+["Day 27 – Primer",["One light set of each main move (push, squat, row, core)","Stop early — save it for test day"]],
+["Day 28 – Retest + Mobility",["Retest baseline: max push-ups, 60s squats, max plank, max pull-ups/rows","Record waist & photos","Finish with 10 min mobility"]]];
+
+const grid=document.querySelector('.grid');const weekLabels={1:"Week 1 – Build the Base",2:"Week 2 – Add Volume",3:"Week 3 – Density & Intensity",4:"Week 4 – Peak & Retest"};
+plan.forEach((entry,idx)=>{const day=idx+1,week=1+Math.floor(idx/7);const [title,items]=entry;const card=document.createElement('section');card.className='card';card.dataset.day=day;card.innerHTML=`<div class="week-tag">${weekLabels[week]}</div><h2>${day}. ${title}</h2>`;const ul=document.createElement('ul');items.forEach((txt,j)=>{const id=`d${day}-t${j+1}`;const li=document.createElement('li');li.innerHTML=`<input id="${id}" type="checkbox" /><label for="${id}">${txt}</label><span class="done-tag" id="${id}-tag"></span>`;ul.appendChild(li)});card.appendChild(ul);grid.appendChild(card)});
+
+const boxes=[...document.querySelectorAll('input[type="checkbox"]')],progress=document.getElementById('progress'),pct=document.getElementById('pct'),KEY='cal28_progress_v1';
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');boxes.forEach(b=>{if(saved[b.id])b.checked=!0});update()}catch(e){}}
+function save(){const data={};boxes.forEach(b=>data[b.id]=b.checked?1:0);localStorage.setItem(KEY,JSON.stringify(data))}
+function update(){const done=boxes.filter(b=>b.checked).length,total=boxes.length,percent=Math.round(done/total*100);progress.style.width=percent+'%';pct.textContent=percent+'%'}
+boxes.forEach(b=>b.addEventListener('change',()=>{save();update()}));
+document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Reset all progress?'))return;boxes.forEach(b=>b.checked=!1);save();update()});
+document.getElementById('export').addEventListener('click',()=>{const data=localStorage.getItem(KEY)||'{}';const blob=new Blob([data],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cal28-progress.json';document.body.appendChild(a);a.click();a.remove()});
+document.getElementById('import').addEventListener('click',()=>{const inp=document.createElement('input');inp.type='file';inp.accept='application/json';inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result);localStorage.setItem(KEY,JSON.stringify(obj));load();alert('Progress imported.')}catch(err){alert('Invalid file.')}};r.readAsText(f)};inp.click()});
+load();
+// PWA
+let deferredPrompt;const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='block'});
+installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display='none'});
+if('serviceWorker'in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js')})}
+</script>
+</body>
+</html>
